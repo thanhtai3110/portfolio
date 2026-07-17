@@ -18,8 +18,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from database import Base, engine
 from routers import projects, skills, certificates, experiences, contact
 import os
-print("DEBUG DB_HOST =", os.getenv("DB_HOST"))
-print("DEBUG DB_USER =", os.getenv("DB_USER"))
+import time
+from sqlalchemy.exc import OperationalError
+
+for attempt in range(10):
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("Ket noi database thanh cong.")
+        break
+    except OperationalError as e:
+        print(f"Lan {attempt + 1}: chua ket noi duoc database, thu lai sau 3 giay... ({e})")
+        time.sleep(3)
+else:
+    print("Khong the ket noi database sau nhieu lan thu.")
 # Base.metadata.create_all(bind=engine)
 
 
