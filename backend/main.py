@@ -20,7 +20,7 @@ from routers import projects, skills, certificates, experiences, contact
 import os
 print("DEBUG DB_HOST =", os.getenv("DB_HOST"))
 print("DEBUG DB_USER =", os.getenv("DB_USER"))
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
 
 
 
