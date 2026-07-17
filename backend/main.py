@@ -21,7 +21,7 @@ import os
 print("DEBUG DB_HOST =", os.getenv("DB_HOST"))
 print("DEBUG DB_USER =", os.getenv("DB_USER"))
 Base.metadata.create_all(bind=engine)
-# Tạo toàn bộ bảng trong MySQL nếu chưa tồn tại (dựa trên models.py)
+
 
 
 app = FastAPI(
