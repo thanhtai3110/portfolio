@@ -17,9 +17,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from database import Base, engine
 from routers import projects, skills, certificates, experiences, contact
-
-# Tạo toàn bộ bảng trong MySQL nếu chưa tồn tại (dựa trên models.py)
+import os
+print("DEBUG DB_HOST =", os.getenv("DB_HOST"))
+print("DEBUG DB_USER =", os.getenv("DB_USER"))
 Base.metadata.create_all(bind=engine)
+# Tạo toàn bộ bảng trong MySQL nếu chưa tồn tại (dựa trên models.py)
+
 
 app = FastAPI(
     title="Portfolio API",
